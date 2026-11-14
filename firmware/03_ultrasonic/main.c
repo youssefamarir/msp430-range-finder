@@ -1,4 +1,4 @@
-// Stage 3: trigger the ultrasonic sensor, time the echo, show distance in mm and inches
+
 
 #include <msp430.h>
 #include <stdio.h>
@@ -9,27 +9,27 @@ int d_1, d_10;
 
 void main(void)
 {
-    char Data2[32] = "";  //Just the distance buffer
+    char Data2[32] = "";
 
-    Init_HW();            //Initialize GPIO, timers, ultrasonic
-    LCD_Initialize();     //Setup my LCD interface
+    Init_HW();
+    LCD_Initialize();
 
     while(1)
     {
-        LCD_CLRscreen();            //Refreshes display
+        LCD_CLRscreen();
 
-        Ultrasonic_Trigger();       //Just sends trigger pulse
-        Delay_Timer(DELAYT_100ms);  //Waits for 100 ms for echo return
+        Ultrasonic_Trigger();
+        Delay_Timer(DELAYT_100ms);
         d1 = Ultrasonic_Echo_Read();
 
-        //Converts my raw echo time to mm and inches
+
         d_1 = (int)((float)d1 * 0.066929);
         d_10 = (int)((float)d1 * 0.66929) - d_1 * 10;
         sprintf(Data2, "%dmm %d.%din", (int)((float)d1 * 3.4 / 2.0), d_1, d_10);
 
-        LCD_Cursor_Postion(0x40);   //Moves to second LCD line
-        LCD_String(Data2);          //Prints out my distance value I calced
+        LCD_Cursor_Postion(0x40);
+        LCD_String(Data2);
 
-        Delay_Timer(DELAYT_500ms);  //Updates every half a second
+        Delay_Timer(DELAYT_500ms);
     }
 }

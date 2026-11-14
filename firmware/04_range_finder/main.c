@@ -1,4 +1,4 @@
-// Stage 4: the integrated range finder program that runs on the final board
+
 
 #include <msp430.h>
 #include <stdio.h>
@@ -10,55 +10,55 @@ int d_1, d_10;
 
 void main(void)
 {
-    //Just my static LCD and the display buffers
-    char Data[] = "Junior Design"; //Title shown each cycle
-    char Data2[32] = "";           //Distance display buffer
-    char Data3[32] = "";           //Duty-cycle display buffer
 
-    //Hardware / peripheral initialization
-    Init_HW();          //Initialize MSP430, clocks, ADC, timers, etc.
-    LCD_Initialize();   //Initialize LCD interface
+    char Data[] = "Junior Design";
+    char Data2[32] = "";
+    char Data3[32] = "";
 
-    //Status LEDs configuration
-    P1DIR |= BIT3;      //Set P1.3 as output status my heartbeat LED
-    P1OUT |= BIT3;      //Turn on P1.3 MCU alive indicator
-    P2DIR |= BIT0;      //Set P2.0 as output blink LED
-    P2OUT |= BIT0;      //Start P2.0 high
 
-    //Just my main application loop
+    Init_HW();
+    LCD_Initialize();
+
+
+    P1DIR |= BIT3;
+    P1OUT |= BIT3;
+    P2DIR |= BIT0;
+    P2OUT |= BIT0;
+
+
     while (1)
     {
-        LCD_CLRscreen();           //Clear LCD each cycle
-        LCD_String(Data);          //Prints out Junior Design on first line
+        LCD_CLRscreen();
+        LCD_String(Data);
 
-        //Reads my potentiometer
-        ADC_Result = ADC_Read();   //Sample analog input
-        Duty = (int)((float)ADC_Result / (float)10.23); //Map 0-1023 -> 0-100%
-        sprintf(Data3, " %d%%", (int)Duty);             //Format duty for LCD
 
-        //Ultrasonic trigger & capture
-        Ultrasonic_Trigger();          //Send trigger pulse
-        Delay_Timer(DELAYT_100ms);     //Short wait before reading echo
-        d1 = Ultrasonic_Echo_Read();   //Raw echo timing count
+        ADC_Result = ADC_Read();
+        Duty = (int)((float)ADC_Result / (float)10.23);
+        sprintf(Data3, " %d%%", (int)Duty);
 
-        //Split distance inches into
+
+        Ultrasonic_Trigger();
+        Delay_Timer(DELAYT_100ms);
+        d1 = Ultrasonic_Echo_Read();
+
+
         d_1 = (int)((float)d1 * 0.066929);
         d_10 = (int)((float)d1 * 0.66929) - d_1 * 10;
 
-        //Format: distance in mm inches
+
         sprintf(Data2, "%dmm %d.%din",
-            (int)((float)d1 * 3.4 / 2.0), //Convert to mm from echo time
+            (int)((float)d1 * 3.4 / 2.0),
             d_1,
             d_10);
 
-        //Second line LCD output
-        LCD_Cursor_Postion(0x40);  //Move to 2nd line
-        LCD_String(Data2);         //Show distance
-        LCD_String(Data3);         //Show duty cycle
 
-        //Blinks my led to show active loop
-        P2OUT ^= BIT0;             //Toggle P2.0 each update
+        LCD_Cursor_Postion(0x40);
+        LCD_String(Data2);
+        LCD_String(Data3);
 
-        Delay_Timer(DELAYT_500ms); //500 ms refresh rate
+
+        P2OUT ^= BIT0;
+
+        Delay_Timer(DELAYT_500ms);
     }
 }

@@ -1,4 +1,4 @@
-// Stage 2: strings and integers on the I2C LCD, potentiometer read through the ADC
+
 
 #include <msp430.h>
 #include <stdio.h>
@@ -8,24 +8,24 @@ static unsigned int ADC_Result;
 
 void main(void)
 {
-    char Data[] = "Junior Design"; //just the title
-    char Data3[32] = "";           //Duty cycle string buffer
+    char Data[] = "Junior Design";
+    char Data3[32] = "";
 
     Init_HW();
     LCD_Initialize();
 
     while(1)
     {
-        LCD_CLRscreen();           //Clears the LCD for each refresh
-        LCD_String(Data);          //Prints title on first line
+        LCD_CLRscreen();
+        LCD_String(Data);
 
-        ADC_Result = ADC_Read();   //Reads my potentiometer voltage
-        Duty = (int)((float)ADC_Result / (float)10.23); //Just convertd to percent
-        sprintf(Data3, " %d%%", (int)Duty);             //Formats as percent text
+        ADC_Result = ADC_Read();
+        Duty = (int)((float)ADC_Result / (float)10.23);
+        sprintf(Data3, " %d%%", (int)Duty);
 
-        LCD_Cursor_Postion(0x40);  //Moves to second line
-        LCD_String(Data3);         //Shows my duty cycle
+        LCD_Cursor_Postion(0x40);
+        LCD_String(Data3);
 
-        Delay_Timer(DELAYT_500ms); //Updates pretty much every half second
+        Delay_Timer(DELAYT_500ms);
     }
 }
