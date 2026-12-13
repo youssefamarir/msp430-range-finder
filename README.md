@@ -1,5 +1,7 @@
 # MSP430 Ultrasonic Range Finder
 
+**Skills shown:** bare-metal C on the MSP430, timer capture, I2C, ADC and PWM, boost converter design, PCB layout, SMD assembly and reflow, bench testing under load.
+
 A battery-powered range finder built around an MSP430G2553. It measures distance with an HC-SR04 ultrasonic sensor and shows it on a 16x2 LCD in millimeters and inches. I designed the boards, assembled them, and wrote the application code on my own.
 
 ![Finished range finder](images/range_finder_working.png)
